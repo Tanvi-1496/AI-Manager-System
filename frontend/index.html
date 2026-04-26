@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ai  Manager</title>
+</head>
+<body>
+    <h1>AI Manager System</h1>
+    <input type = "text" id = "title" placeholder="PLease Enter Title Of your Project" >
+    <br>
+    <br>
+    <input type = "text" id = "description" placeholder="PLease Enter Description Of your Project" >
+    <br>
+    <br>
+    <button onclick="getData()">Submit</button>
+    <script>
+        console.log("Script loaded");
+
+        async function getData() {
+            const title = document.getElementById("title").value;
+            const description = document.getElementById("description").value;
+
+            const response = await fetch("http://localhost:5000/addTask", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ title, description })
+            });
+
+            const result = await response.text();
+
+            console.log(result);
+        }
+
+    </script>
+</body>
+</html>
