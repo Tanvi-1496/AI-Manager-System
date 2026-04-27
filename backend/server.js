@@ -1,5 +1,6 @@
 const express = require('express');
 const cors = require('cors');
+const User = require("./models/User");
 const app = express();
 const mongoose = require("mongoose");
 
@@ -81,6 +82,35 @@ app.put("/updateStatus/:id", async (req, res) => {
         res.status(500).send("Error updating status");
     }
 });
+
+app.post("/signup", async (req, res) => {
+    try {
+        const { name, email, password, role, skills } = req.body;
+
+        const newUser = new User({
+            name,
+            email,
+            password,
+            role,
+            skills
+        });
+
+        await newUser.save();
+
+        res.status(201).json({
+            message: "User created successfully",
+            user: newUser
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: "Error creating user",
+            error: error.message
+        });
+    }
+});
+
+
 app.listen(5000, () => {
     console.log('Server is running on port 5000');
 });
