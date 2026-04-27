@@ -13,6 +13,15 @@
     <input type = "text" id = "description" placeholder="PLease Enter Description Of your Project" >
     <br>
     <br>
+    <input type="text" id="assignedTo" placeholder="Assign To"><br><br>
+
+    <select id="priority">
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+    </select><br><br>
+
+    <input type="date" id="deadline"><br><br>
     <button onclick="getData()">Submit</button>
     <script>
         console.log("Script loaded");
@@ -20,13 +29,16 @@
         async function getData() {
             const title = document.getElementById("title").value;
             const description = document.getElementById("description").value;
+            const assignedTo = document.getElementById("assignedTo").value;
+            const priority = document.getElementById("priority").value;
+            const deadline = document.getElementById("deadline").value;
 
             const response = await fetch("http://localhost:5000/addTask", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify({ title, description })
+                body: JSON.stringify({ title, description, assignedTo, priority, deadline })
             });
 
             const result = await response.text();
