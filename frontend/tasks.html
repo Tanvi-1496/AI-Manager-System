@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+
+    <style>
+       body{
+        font-family: Arial,sans-serif;
+        background-color: #A9D6E5;
+        margin: 0px;
+        padding: 20px;
+       }
+
+       .task-card{
+        background: white;
+        padding: 15px;
+        margin: 12px 0;
+        border-radius:12px;
+        border: 1px solid #89C2D9;
+       }
+       button {
+        padding: 6px 10px;
+        margin: 4px 4px 0 0;
+        border: none;
+        cursor:pointer;
+        border-radius: 6px;
+        background: #2C7DA0;
+        color: white;
+       }
+       button:hover {
+       background: #014F86;
+       }
+
+       .status {
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .pending {
+            background: #F4C430;
+        }
+
+        .in-progress {
+            background: #2A6F97;
+        }
+
+        .done {
+            background: #2E8B57;
+        }
+    </style>
+</head>
+<body>
+    <h1>All Tasks</h1>
+    <div id="taskContainer"></div>
+
+    <script>
+
+        async function loadTasks(){
+                const response = await fetch("http://localhost:5000/tasks");
+                const tasks = await response.json();
+
+                 showTasks(tasks);
+
+        }
+
+        loadTasks();
+
+         function showTasks(tasks) {
+            document.getElementById("taskContainer").innerHTML = "";
+            tasks.forEach(task => {
+
+                let statusClass = "";
+
+                if (task.status === "Pending") statusClass = "pending";
+                else if (task.status === "In Progress") statusClass = "in-progress";
+                else if (task.status === "Done") statusClass = "done";
+                const div = document.createElement("div");
+                   div.innerHTML = `
+                        <h3>${task.title}</h3>
+                        <p>${task.description}</p>
+                        <p>
+                        Status:
+                       <span class="status ${statusClass}">
+                            ${task.status}
+                       </span>
+                        </p>
+                        <p>Assigned To: ${task.assignedTo || "Not assigned"}</p>
+                        <p>Priority: ${task.priority || "Normal"}</p>
+                        <button onclick="deleteTask('${task._id}')">Delete</button>
+
+                        <button onclick="updateStatus('${task._id}', 'Pending')">Pending</button>
+                        <button onclick="updateStatus('${task._id}', 'In Progress')">In Progress</button>
+                        <button onclick="updateStatus('${task._id}', 'Done')">Done</button>
+                           `;
+
+                  div.classList.add("task-card");
+                 document.getElementById("taskContainer").appendChild(div);
+            });
+        }
+
+        async function deleteTask(id) {
+
+            console.log("delete is working",id);
+
+            await fetch(`http://localhost:5000/deleteTask/${id}`, {
+                method: "DELETE"
+            });
+
+            loadTasks(); // refresh UI
+        }
+
+        async function updateStatus(id, status) {
+
+            await fetch(`http://localhost:5000/updateStatus/${id}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ status })
+            });
+
+            loadTasks(); // refresh UI
+        }
+    </script>
+</body>
+</html>

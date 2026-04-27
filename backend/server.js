@@ -47,6 +47,40 @@ app.post("/addTask", async (req, res) => {
          res.send("Task saved in database");
 });
 
+app.get("/tasks", async (req, res) => {
+    try {
+        const tasks = await Task.find();
+        res.json(tasks);
+    } catch (error) {
+        res.status(500).send("Error fetching tasks");
+    }
+});
+
+app.delete("/deleteTask/:id", async (req, res) => {
+    try {
+        const id = req.params.id;
+
+        await Task.findByIdAndDelete(id);
+
+        res.send("Task deleted");
+    } catch (error) {
+        res.status(500).send("Error deleting task");
+    }
+});
+
+
+app.put("/updateStatus/:id", async (req, res) => {
+    try {
+        const id = req.params.id;
+        const { status } = req.body;
+
+        await Task.findByIdAndUpdate(id, { status });
+
+        res.send("Status updated");
+    } catch (error) {
+        res.status(500).send("Error updating status");
+    }
+});
 app.listen(5000, () => {
     console.log('Server is running on port 5000');
 });

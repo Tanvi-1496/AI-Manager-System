@@ -4,25 +4,105 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ai  Manager</title>
+
+    <style>
+        body{
+            font-family: Arial , sans-serif;
+            background-color: #a9d6e5;
+            margin:0;
+            padding: 0;
+
+        }
+
+        .container{
+            width: 400px;
+            margin: 60px auto;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+
+        }
+        .form-group{
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #01497c;
+            font-size: 14px;
+            font-style: bold;
+
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #89c2d9;
+            border-radius: 6px;
+            outline: none;
+        }
+        
+        input:focus, select:focus {
+            border-color: #2a6f97;
+        }
+        button{
+            width: 100%;
+            padding: 10px;
+            background-color: #2c7da0;
+            color: white;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #014f86;
+        }
+    </style>
 </head>
 <body>
+
+<div class="container">
     <h1>AI Manager System</h1>
-    <input type = "text" id = "title" placeholder="PLease Enter Title Of your Project" >
-    <br>
-    <br>
-    <input type = "text" id = "description" placeholder="PLease Enter Description Of your Project" >
-    <br>
-    <br>
-    <input type="text" id="assignedTo" placeholder="Assign To"><br><br>
 
-    <select id="priority">
-        <option value="Low">Low</option>
-        <option value="Medium">Medium</option>
-        <option value="High">High</option>
-    </select><br><br>
+    <form class="task-form" onsubmit="event.preventDefault(); getData();">
 
-    <input type="date" id="deadline"><br><br>
-    <button onclick="getData()">Submit</button>
+        <div class="form-group">
+            <label>Project Title</label>
+            <input type="text" id="title" placeholder="Enter project title">
+        </div>
+
+        <div class="form-group">
+            <label>Description</label>
+            <input type="text" id="description" placeholder="Enter description">
+        </div>
+
+        <div class="form-group">
+            <label>Assign To</label>
+            <input type="text" id="assignedTo" placeholder="Developer name">
+        </div>
+
+        <div class="form-group">
+            <label>Priority</label>
+            <select id="priority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Deadline</label>
+            <input type="date" id="deadline">
+        </div>
+
+        <button type="submit">Create Task</button>
+
+    </form>
+</div>
+
+</body>
     <script>
         console.log("Script loaded");
 
@@ -47,5 +127,5 @@
         }
 
     </script>
-</body>
+
 </html>
